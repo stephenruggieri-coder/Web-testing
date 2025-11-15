@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restorative Pilates Retreat | Tuscany 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #F5F1E8;
+            --warm-beige: #E8DCC4;
+            --terracotta: #C9A88A;
+            --sage: #A8B5A0;
+            --deep-brown: #5C4D42;
+            --soft-white: #FEFDFB;
+            --accent-gold: #D4AF7A;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--deep-brown);
+            background-color: var(--soft-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            line-height: 1.3;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--warm-beige) 0%, var(--cream) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="1" fill="%23C9A88A" opacity="0.1"/></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--deep-brown);
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            color: var(--terracotta);
+            margin-bottom: 0.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+
+        .hero .location {
+            font-size: 1.3rem;
+            color: var(--deep-brown);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .hero .date {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        .hero .tagline {
+            font-size: 1.1rem;
+            color: var(--deep-brown);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .scroll-indicator::after {
+            content: '↓';
+            font-size: 2rem;
+            color: var(--terracotta);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-alt {
+            background-color: var(--cream);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--deep-brown);
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--terracotta);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Mind Body Soul Section */
+        .intro-text {
+            font-size: 1.15rem;
+            line-height: 2;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            color: var(--deep-brown);
+        }
+
+        /* Experience Cards */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .experience-card {
+            background: var(--soft-white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(92, 77, 66, 0.08);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border-top: 3px solid var(--accent-gold);
+        }
+
+        .experience-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(92, 77, 66, 0.15);
+        }
+
+        .experience-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--terracotta);
+        }
+
+        .experience-card p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--deep-brown);
+        }
+
+        /* Pilates Section */
+        .pilates-section {
+            background: linear-gradient(135deg, var(--sage) 0%, var(--warm-beige) 100%);
+        }
+
+        .pilates-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .pilates-list {
+            list-style: none;
+        }
+
+        .pilates-list li {
+            padding: 1rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .pilates-list li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+        }
+
+        /* Package Section */
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .package-card {
+            background: var(--soft-white);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(92, 77, 66, 0.08);
+            transition: transform 0.4s ease;
+            border: 2px solid var(--warm-beige);
+        }
+
+        .package-card:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-gold);
+        }
+
+        .package-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--terracotta);
+        }
+
+        .package-card .price {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            font-weight: 500;
+            margin: 1rem 0;
+        }
+
+        .package-card .per-person {
+            font-size: 1rem;
+            color: var(--deep-brown);
+            opacity: 0.8;
+        }
+
+        .package-note {
+            background: var(--warm-beige);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .package-note h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--deep-brown);
+        }
+
+        .package-note ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .package-note li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .package-note li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--terracotta);
+        }
+
+        /* Instructors Section */
+        .instructors-section {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--soft-white) 100%);
+        }
+
+        .instructors-header {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            color: var(--terracotta);
+            font-style: italic;
+        }
+
+        .instructor-card {
+            background: var(--soft-white);
+            border-radius: 8px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 20px rgba(92, 77, 66, 0.08);
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 3rem;
+            align-items: start;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .instructor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(92, 77, 66, 0.15);
+        }
+
+        .instructor-image {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: var(--warm-beige);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--deep-brown);
+            text-align: center;
+            padding: 1rem;
+            border: 3px solid var(--accent-gold);
+        }
+
+        .instructor-bio h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--deep-brown);
+        }
+
+        .instructor-bio .divider {
+            width: 100px;
+            height: 2px;
+            background: var(--accent-gold);
+            margin: 1.5rem 0;
+        }
+
+        .instructor-bio p {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--deep-brown);
+            text-align: left;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--terracotta) 0%, var(--accent-gold) 100%);
+            color: var(--soft-white);
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            color: var(--soft-white);
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin: 2rem 0;
+        }
+
+        .contact-info a {
+            color: var(--soft-white);
+            text-decoration: none;
+            border-bottom: 2px solid var(--soft-white);
+            transition: opacity 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            opacity: 0.7;
+        }
+
+        .arrivederci {
+            font-size: 2.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            margin-top: 3rem;
+        }
+
+        /* Divider */
+        .divider {
+            width: 100px;
+            height: 2px;
+            background: var(--accent-gold);
+            margin: 2rem auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-brown);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Payment Notice */
+        .payment-notice {
+            text-align: center;
+            background: var(--accent-gold);
+            color: var(--soft-white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* Decorative accent */
+        .decorative-accent {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin: 2rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .instructor-card {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .instructor-image {
+                max-width: 250px;
+                margin: 0 auto;
+            }
+
+            .pilates-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.3rem;
+            }
+
+            .hero .location,
+            .hero .date {
+                font-size: 1.1rem;
+            }
+
+            .hero .tagline {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .package-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .instructor-card {
+                padding: 2rem;
+            }
+
+            .instructor-bio h3 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="subtitle">Join us for a</p>
+            <h1>Restorative Pilates Retreat</h1>
+            <p class="location">in the heart of Tuscany</p>
+            <div class="divider"></div>
+            <p class="date">Adler Spa Resort</p>
+            <p class="date">March 30 - April 3, 2025</p>
+            <div class="divider"></div>
+            <p class="tagline">Uncover a world of bespoke wellness, gourmet delights, gastronomy, and enriching cultural experiences, all while rediscovering your sense of self amidst the breathtaking beauty of Tuscany.</p>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- Mind Body Soul Section -->
+    <section id="overview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Mind, Body & Soul</h2>
+                <div class="divider"></div>
+            </div>
+            <p class="intro-text">
+                Embark on an unforgettable journey to elevate your health and well-being while forging deeper connections with yourself, others, and the enchanting surroundings. Adler Spa Resort is nestled in the heart of the stunning Val d'Orcia, a UNESCO World Heritage site, where an exclusive retreat awaits with thoughtfully tailored and personalized experiences to meet your individual needs.
+            </p>
+            <div class="decorative-accent">✦ ✦ ✦</div>
+            <p class="intro-text">
+                Delight in exquisite cuisine, invigorate your body with exercise amidst breathtaking landscapes, and unwind in soothing thermal waters. Enjoy unique experiences like truffle hunting and a cooking class with a local Italian chef, wine tasting in Montalcino, indulgent spa treatments, and exploring the timeless beauty of the Tuscan countryside.
+            </p>
+        </div>
+    </section>
+
+    <!-- F&B Experiences Section -->
+    <section id="experiences" class="section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2>F&B Experiences</h2>
+                <div class="divider"></div>
+                <p>Immerse yourself in the authentic flavors of Tuscany</p>
+            </div>
+            <div class="experience-grid">
+                <div class="experience-card">
+                    <h3>Cooking Classes</h3>
+                    <p>Head on a Truffle Hunt with an expert and his dog in the forest before returning with truffles for a cooking session and tasting of a 3 course lunch/dinner to dive into the world of Italian cuisine.</p>
+                </div>
+                <div class="experience-card">
+                    <h3>Farm-to-Table Experience</h3>
+                    <p>Immerse into local gastronomy with a local cooking class at Mulino Val d'Orcia, the Grappi Luchino Farm that has been producing organically since 1992. Pursue a different idea of pasta and uncover the beauty of family-run heritage.</p>
+                </div>
+                <div class="experience-card">
+                    <h3>Private Winery Visit & Tasting</h3>
+                    <p>Visit the 1580 Argiano Castle in the south of Montalcino, one of the most prestigious and historical reality in the region. As the wine-making industry of Argiano was born four centuries ago, the estate passed through noble families, and today lies in the hands of Bernardino Sani, practicing organic and sustainable agriculture.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pilates & Wellness Section -->
+    <section id="wellness" class="pilates-section">
+        <div class="container">
+            <div class="pilates-content">
+                <div>
+                    <div class="section-header" style="text-align: left; margin-bottom: 2rem;">
+                        <h2>Pilates, Wellness & Fitness</h2>
+                        <div class="divider" style="margin-left: 0;"></div>
+                    </div>
+                </div>
+                <div>
+                    <ul class="pilates-list">
+                        <li>Daily morning Pilates and fitness center access</li>
+                        <li>Access to the wellness center, sauna, thermal pools and healing waters</li>
+                        <li>Semi-Olympic sports pool</li>
+                        <li>Salt caves and meditation rooms</li>
+                        <li>Extensive treatments available for separate booking and cost</li>
+                        <li>Guided hikes in unspoiled environment</li>
+                        <li>Free rental of mountain bikes and e-bikes</li>
+                        <li>Running & walking circuit (13.5km)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Package Section -->
+    <section id="package">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Package</h2>
+                <div class="divider"></div>
+            </div>
+            
+            <div class="payment-notice">
+                Payments due January 31, 2025
+            </div>
+
+            <div class="package-grid">
+                <div class="package-card">
+                    <h3>Single Occupancy</h3>
+                    <div class="price">$4,150</div>
+                    <p class="per-person">per person</p>
+                </div>
+                <div class="package-card">
+                    <h3>Double Occupancy</h3>
+                    <div class="price">$3,650</div>
+                    <p class="per-person">per person</p>
+                </div>
+                <div class="package-card">
+                    <h3>Family Suite</h3>
+                    <div class="price" style="font-size: 1.8rem;">Upon Request</div>
+                    <p class="per-person">Contact us for details</p>
+                </div>
+            </div>
+
+            <div class="package-note">
+                <h4>Rates do not include the following:</h4>
+                <ul>
+                    <li>Airfare</li>
+                    <li>Additional excursions</li>
+                    <li>Beverages</li>
+                    <li>Transfer from Airport to Resort and back</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructors Section -->
+    <section id="instructors" class="instructors-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Your Instructors</h2>
+                <div class="divider"></div>
+                <p class="instructors-header">Hosted by</p>
+            </div>
+
+            <!-- Simona Di Tucci -->
+            <div class="instructor-card">
+                <div class="instructor-image">
+                    Simona Di Tucci<br>Photo
+                </div>
+                <div class="instructor-bio">
+                    <h3>Simona Di Tucci</h3>
+                    <div class="divider"></div>
+                    <p>Simona Di Tucci, owner and Master Trainer of Pilates by Simona, is an Italian-born former professional dancer whose career began at the Balletto di Renato Greco in Rome and later took her around the world as a Co-Creator, Dance Captain, and soloist with MOMIX. She earned her Master's in Exercise Science in 1997 and completed Ellie Herman's Comprehensive Teacher Training in 2016, further expanding her expertise with Pilates rehabilitation and the MELT Method. Blending three decades of dance with extensive Pilates training, Simona has built a highly specialized, evolving approach that enhances body awareness, reduces pain, and improves daily movement. Based in Brooklyn, she also shares her expertise internationally, most recently teaching master workshops at the International Convention of Pilates for FIF, reflecting her deep commitment to helping others move with strength, ease, and confidence.</p>
+                </div>
+            </div>
+
+            <!-- Barbara Morini -->
+            <div class="instructor-card">
+                <div class="instructor-image">
+                    Barbara Morini<br>Photo
+                </div>
+                <div class="instructor-bio">
+                    <h3>Barbara Morini</h3>
+                    <div class="divider"></div>
+                    <p>Barbara's lifelong dedication to helping others live healthier, more grounded lives began more than three decades ago when she graduated from the renowned Classical Ballet Academy Cosi-Stefanescu and embarked on her career as a professional dancer. Over the years, she developed a holistic philosophy that blends movement, alignment, and mindful strength, eventually leading her to create To Be Pilates—first in Milan and later in Montclair, NJ, where her approach continues to inspire a loyal community. Since 2022, Barbara has also hosted numerous wellness retreats across Italy, her home country, offering participants immersive experiences that combine Pilates, nature, culture, and personal renewal. Her mission is simple but powerful: to guide people toward a healthier, happier, and more intentional way of living, one meaningful movement at a time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Join Us in Tuscany</h2>
+            <div class="divider"></div>
+            <p>We hope to have you and look forward to sharing special moments together this Spring!</p>
+            <p>For more information please contact Barbara or Roger at</p>
+            <div class="contact-info">
+                <a href="mailto:info@tobepilates.com">info@tobepilates.com</a>
+            </div>
+            <p class="arrivederci">Arrivederci!</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 To Be Pilates | Restorative Pilates Retreat in Tuscany</p>
+    </footer>
+
+    <!-- JavaScript for smooth scroll animations -->
+    <script>
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
